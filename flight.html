@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Полёт Гагарина — 12 апреля 1961</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0b0e1a;
+      --deep: #111629;
+      --gold: #c9a84c;
+      --gold-light: #e8c96a;
+      --silver: #a8b2c8;
+      --white: #f0f4ff;
+      --accent: #3a6bd4;
+      --red: #c94c4c;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'Raleway', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 15% 25%, rgba(255,255,255,0.8) 0%, transparent 100%),
+        radial-gradient(1px 1px at 35% 55%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 55% 15%, rgba(255,255,255,0.9) 0%, transparent 100%),
+        radial-gradient(1px 1px at 75% 85%, rgba(255,255,255,0.7) 0%, transparent 100%),
+        radial-gradient(1px 1px at 88% 40%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 25% 88%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(2px 2px at 92% 15%, rgba(201,168,76,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 42% 72%, rgba(255,255,255,0.4) 0%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      background: linear-gradient(to bottom, rgba(11,14,26,0.98), transparent);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    nav ul { list-style: none; display: flex; gap: 36px; }
+
+    nav a {
+      color: var(--silver);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    nav a:hover, nav a.active { color: var(--gold-light); }
+
+    /* PAGE HEADER */
+    .page-header {
+      position: relative;
+      z-index: 1;
+      padding: 160px 40px 80px;
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .page-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .page-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    .page-title span { color: var(--gold); }
+
+    .page-subtitle {
+      font-size: 1rem;
+      color: var(--silver);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    /* TIMELINE */
+    .timeline-section {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 40px;
+    }
+
+    .section-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 36px;
+    }
+
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: var(--gold);
+      margin-bottom: 48px;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 40px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.1));
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 48px;
+      padding-left: 24px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -44px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid var(--navy);
+      box-shadow: 0 0 0 2px var(--gold);
+    }
+
+    .timeline-time {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .timeline-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .timeline-text {
+      font-size: 0.95rem;
+      line-height: 1.85;
+      color: var(--silver);
+    }
+
+    /* VOSTOK SECTION */
+    .vostok-section {
+      position: relative;
+      z-index: 1;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 60px 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .vostok-img-wrapper {
+      position: relative;
+    }
+
+    .vostok-img-wrapper img {
+      width: 100%;
+      border: 1px solid rgba(201,168,76,0.3);
+      filter: grayscale(15%);
+    }
+
+    .vostok-img-wrapper .img-label {
+      position: absolute;
+      bottom: -1px;
+      left: 0; right: 0;
+      background: rgba(11,14,26,0.85);
+      border-top: 1px solid rgba(201,168,76,0.3);
+      padding: 10px 16px;
+      font-size: 0.78rem;
+      color: var(--silver);
+      letter-spacing: 0.08em;
+    }
+
+    .vostok-content p {
+      font-size: 0.98rem;
+      line-height: 1.85;
+      color: var(--silver);
+      margin-bottom: 18px;
+    }
+
+    .vostok-content p strong { color: var(--white); font-weight: 600; }
+
+    /* LEGACY */
+    .legacy-section {
+      position: relative;
+      z-index: 1;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 60px 40px 80px;
+    }
+
+    .legacy-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .legacy-card {
+      border: 1px solid rgba(201,168,76,0.2);
+      padding: 28px;
+      transition: border-color 0.3s;
+    }
+
+    .legacy-card:hover { border-color: var(--gold); }
+
+    .legacy-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+
+    .legacy-card p {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--silver);
+    }
+
+    /* BACK LINK */
+    .back-link-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 40px 40px;
+    }
+
+    .back-btn {
+      display: inline-block;
+      padding: 12px 36px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .back-btn:hover { background: var(--gold); color: var(--navy); }
+
+    /* SOURCES */
+    .sources {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 40px 60px;
+    }
+
+    .sources h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .sources ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+    .sources a {
+      color: var(--accent);
+      font-size: 0.85rem;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .sources a:hover { color: var(--gold-light); border-color: var(--gold-light); }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid rgba(201,168,76,0.15);
+      padding: 32px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer p { font-size: 0.8rem; color: var(--silver); opacity: 0.7; }
+
+    @media (max-width: 700px) {
+      nav { padding: 14px 20px; }
+      .vostok-section, .legacy-cards { grid-template-columns: 1fr; }
+      .timeline-section, .legacy-section, .back-link-wrapper, .sources { padding-left: 20px; padding-right: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">Юрий Гагарин</div>
+    <ul>
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="flight.html" class="active">Полёт</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <p class="page-eyebrow">12 апреля 1961 года</p>
+    <h1 class="page-title">Первый<br/><span>полёт в космос</span></h1>
+    <p class="page-subtitle">108 минут, изменивших историю</p>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="timeline-section">
+    <p class="section-label">Хронология</p>
+    <h2 class="section-title">Как это было</h2>
+    <div class="divider"></div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-time">09:07 МСК</div>
+        <h3 class="timeline-heading">Старт с Байконура</h3>
+        <p class="timeline-text">Ракета-носитель «Восток» стартовала с космодрома Байконур. В этот момент Гагарин произнёс легендарное слово «Поехали!», которое навсегда стало символом начала космической эры человечества.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-time">09:22 МСК</div>
+        <h3 class="timeline-heading">Выход на орбиту</h3>
+        <p class="timeline-text">Корабль «Восток-1» успешно вышел на орбиту Земли. Гагарин стал первым человеком, покинувшим атмосферу планеты. Максимальная высота орбиты составила 327 километров над поверхностью Земли.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-time">10:15 МСК</div>
+        <h3 class="timeline-heading">Орбитальный полёт</h3>
+        <p class="timeline-text">На протяжении всего полёта Гагарин поддерживал связь с Землёй, докладывал о своём самочувствии и наблюдениях. Он описывал вид Земли из космоса как невероятно красивый — планета была видна целиком в иллюминатор корабля.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-time">10:55 МСК</div>
+        <h3 class="timeline-heading">Завершение полёта и посадка</h3>
+        <p class="timeline-text">После полного оборота вокруг Земли была включена тормозная двигательная установка. На высоте 7 км Гагарин катапультировался и приземлился на парашюте в Саратовской области. Весь полёт занял 108 минут.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- VOSTOK SHIP -->
+  <div class="vostok-section">
+    <div class="vostok-img-wrapper">
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Vostok_spacecraft.jpg/440px-Vostok_spacecraft.jpg"
+        alt="Космический корабль Восток-1"
+      />
+      <div class="img-label">Космический корабль «Восток-1», на котором летел Гагарин</div>
+    </div>
+
+    <div class="vostok-content">
+      <p class="section-label">Корабль</p>
+      <h2 class="section-title" style="font-size: 2rem; margin-bottom: 20px;">«Восток-1»</h2>
+      <div class="divider"></div>
+
+      <p>
+        Космический корабль <strong>«Восток-1»</strong> был разработан в ОКБ-1 под руководством Сергея Королёва специально для первого пилотируемого полёта. Корабль состоял из спускаемого аппарата сферической формы и приборно-агрегатного отсека.
+      </p>
+      <p>
+        Масса корабля составляла около <strong>4730 кг</strong>, а диаметр спускаемого аппарата — 2,3 метра. Система жизнеобеспечения рассчитывалась на 10 суток автономного полёта, хотя сам полёт занял менее двух часов.
+      </p>
+      <p>
+        Из соображений безопасности вся система управления была автоматической. Гагарин мог управлять кораблём вручную лишь в экстренном случае, открыв конверт с секретным кодом, который хранился на борту.
+      </p>
+    </div>
+  </div>
+
+  <!-- LEGACY -->
+  <div class="legacy-section">
+    <p class="section-label">Наследие</p>
+    <h2 class="section-title">Память о первом космонавте</h2>
+    <div class="divider"></div>
+
+    <div class="legacy-cards">
+      <div class="legacy-card">
+        <h3 class="legacy-card-title">Город Гагарин</h3>
+        <p>Родной город Юрия Гагарина — Гжатск — был переименован в его честь в 1968 году. Сегодня там действует Мемориальный музей Юрия Гагарина, где хранятся личные вещи и документы первого космонавта планеты.</p>
+      </div>
+      <div class="legacy-card">
+        <h3 class="legacy-card-title">День космонавтики</h3>
+        <p>12 апреля было объявлено Днём космонавтики в СССР, а с 2011 года этот день отмечается как Международный день полёта человека в космос по решению ООН. Ежегодно в этот день проходят памятные мероприятия по всему миру.</p>
+      </div>
+      <div class="legacy-card">
+        <h3 class="legacy-card-title">Звёздный городок</h3>
+        <p>Центр подготовки космонавтов под Москвой носит имя Юрия Гагарина. Здесь проходят подготовку российские и зарубежные космонавты. Памятник Гагарину установлен при въезде в городок.</p>
+      </div>
+      <div class="legacy-card">
+        <h3 class="legacy-card-title">Международное признание</h3>
+        <p>Гагарин был удостоен звания Героя Советского Союза и множества зарубежных наград. Его портрет украшал обложки крупнейших мировых изданий. Более 40 государств пригласили его с официальными визитами после полёта.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="back-link-wrapper">
+    <a href="index.html" class="back-btn">← Вернуться на главную</a>
+  </div>
+
+  <!-- SOURCES -->
+  <div class="sources">
+    <h3>Источники информации</h3>
+    <ul>
+      <li><a href="https://ru.wikipedia.org/wiki/Восток-1" target="_blank">Wikipedia — Восток-1 (космический корабль)</a></li>
+      <li><a href="https://www.roscosmos.ru/22869/" target="_blank">Роскосмос — первый полёт человека в космос</a></li>
+      <li><a href="https://www.federalspace.ru/2455/" target="_blank">Федеральное космическое агентство — хроника полёта</a></li>
+    </ul>
+  </div>
+
+  <footer>
+    <p>© 2024 Сайт о Юрии Гагарине. Учебный проект.</p>
+    <p>Страница 2 из 2</p>
+  </footer>
+
+</body>
+</html>
